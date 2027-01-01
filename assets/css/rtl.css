@@ -1,0 +1,26 @@
+/* Right-to-left layout support for Novels Mag Pro. WordPress loads this file only for RTL locales. */
+html[dir="rtl"] body{direction:rtl;text-align:right}
+html[dir="rtl"] .topbar-inner,html[dir="rtl"] .masthead,html[dir="rtl"] .navigation-inner,html[dir="rtl"] .footer-bottom-inner{flex-direction:row}
+html[dir="rtl"] .primary-navigation .sub-menu{left:auto;right:0}
+html[dir="rtl"] .primary-navigation .sub-menu .sub-menu{right:100%;left:auto;top:0}
+html[dir="rtl"] .featured-small{direction:rtl}
+html[dir="rtl"] .featured-small>div{padding:10px 0 8px 8px}
+html[dir="rtl"] .homepage-sidebar .widget ul{padding-left:0;padding-right:18px}
+html[dir="rtl"] .primary-navigation .sub-menu a{text-align:right}
+html[dir="rtl"] .single-byline,html[dir="rtl"] .single-share{direction:rtl}
+html[dir="rtl"] .single-share a{margin-inline:0 8px}
+html[dir="rtl"] .single-tags{direction:rtl}
+html[dir="rtl"] .nm-pagination,html[dir="rtl"] .navigation.pagination{text-align:right}
+html[dir="rtl"] .scroll-to-top{right:auto;left:20px}
+html[dir="rtl"] .nm-sidebar-left .content-layout,html[dir="rtl"] .nm-sidebar-left .homepage-columns{direction:rtl}
+html[dir="rtl"] .homepage-intro-panel{padding:12px 0 12px 10px}
+html[dir="rtl"] .intro-button{align-self:flex-start}
+html[dir="rtl"] .featured-lead .featured-copy{right:0;left:0}
+html[dir="rtl"] .widget-title{ text-align:right }
+html[dir="rtl"] blockquote{border-left:0;border-right:4px solid var(--nm-primary);padding-left:0;padding-right:16px}
+html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{text-align:right}
+@media(max-width:700px){
+ html[dir="rtl"] .primary-navigation .sub-menu{padding-left:0;padding-right:15px}
+ html[dir="rtl"] .footer-bottom-inner{align-items:flex-start;flex-direction:column}
+ html[dir="rtl"] .featured-small{grid-template-columns:100px minmax(0,1fr)}
+}
