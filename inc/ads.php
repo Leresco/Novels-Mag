@@ -17,7 +17,8 @@ function novels_mag_ad_slot( $slot, $label = '' ) {
  if ( ! is_active_sidebar( $slot ) ) {
   return;
  }
- $classes = 'nm-ad-slot nm-ad-slot-' . sanitize_html_class( str_replace( array( 'ad', '_' ), array( '', '-' ), $slot ) );
+ $placement = preg_replace( '/-ad$/', '', $slot );
+ $classes = 'nm-ad-slot nm-ad-slot-' . sanitize_html_class( str_replace( '_', '-', $placement ) );
  echo '<div class="' . esc_attr( $classes ) . '" aria-label="' . esc_attr( $label ? $label : __( 'Advertisement', 'novels-mag' ) ) . '">';
  echo '<div class="nm-ad-slot-inner">';
  dynamic_sidebar( $slot );
