@@ -34,6 +34,7 @@ add_action( 'after_setup_theme', 'novels_mag_setup' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/ads.php';
+require_once get_template_directory() . '/inc/widgets.php';
 
 function novels_mag_content_width() { $GLOBALS['content_width'] = apply_filters( 'novels_mag_content_width', 800 ); }
 add_action( 'after_setup_theme', 'novels_mag_content_width', 0 );
