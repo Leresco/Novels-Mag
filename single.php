@@ -5,7 +5,8 @@
  */
 get_header();
 ?>
-<main id="primary" class="site-main">\n <?php novels_mag_breadcrumbs(); ?>
+<main id="primary" class="site-main">
+ <?php novels_mag_breadcrumbs(); ?>
  <div class="container single-layout">
   <div class="single-main">
    <?php while ( have_posts() ) : the_post(); ?>
