@@ -4,7 +4,7 @@ var storageKey='novels-mag-theme-mode';
 var modeToggle=document.querySelector('.theme-mode-toggle');
 var savedMode=null;
 try{savedMode=window.localStorage.getItem(storageKey);}catch(error){}
-var defaultMode='system';
+var defaultMode=(window.NovelsMagTheme&&window.NovelsMagTheme.defaultMode)||'system';
 var mode=(savedMode==='light'||savedMode==='dark')?savedMode:defaultMode;
 function applyMode(value){
  var dark=value==='dark'||(value==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
