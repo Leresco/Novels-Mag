@@ -28,6 +28,7 @@
 <?php if ( get_theme_mod( 'novels_mag_show_scroll_top', true ) ) : ?>
  <button class="scroll-to-top" type="button" aria-label="<?php esc_attr_e( 'Scroll to top', 'novels-mag' ); ?>">↑</button>
 <?php endif; ?>
+<?php if ( in_array( get_theme_mod( 'novels_mag_page_loader', 'none' ), array( 'spinner', 'dots', 'bar' ), true ) ) : ?><div class="nm-page-loader" aria-hidden="true"><span class="nm-loader-<?php echo esc_attr( get_theme_mod( 'novels_mag_page_loader', 'none' ) ); ?>"><?php if ( 'dots' === get_theme_mod( 'novels_mag_page_loader' ) ) : ?><i></i><i></i><i></i><?php endif; ?></span></div><?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>
