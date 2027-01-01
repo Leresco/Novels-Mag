@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Novels Mag Pro 1.0.0\\n"
+"Report-Msgid-Bugs-To: https://github.com/Leresco/Novels-Mag/issues\\n"
+"POT-Creation-Date: 2027-01-01 00:00+0000\\n"
+"MIME-Version: 1.0\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"X-Domain: novels-mag\\n"
+
+msgid "Menu"
+msgstr ""
+
+msgid "Breaking"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Search the website"
+msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Latest Stories"
+msgstr ""
+
+msgid "Related Stories"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Tags:"
+msgstr ""
+
+msgid "View all posts"
+msgstr ""
+
+msgid "Main Sidebar"
+msgstr ""
+
+msgid "Footer Widgets"
+msgstr ""
+
+msgid "Typography & Fonts"
+msgstr ""
+
+msgid "Colors & Appearance"
+msgstr ""
+
+msgid "Footer & Social Links"
+msgstr ""
+
+msgid "Header & Layout Options"
+msgstr ""
+
+msgid "System Default"
+msgstr ""
+
+msgid "Body text font"
+msgstr ""
+
+msgid "Headings font"
+msgstr ""
+
+msgid "Site title / logo text font"
+msgstr ""
+
+msgid "Navigation font"
+msgstr ""
+
+msgid "Post meta and small text font"
+msgstr ""
+
+msgid "Advertisement"
+msgstr ""
+
+msgid "Scroll to top"
+msgstr ""
+
+msgid "Switch theme mode"
+msgstr ""
