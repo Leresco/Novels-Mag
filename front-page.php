@@ -12,6 +12,7 @@ $featured_query = new WP_Query( array(
 ) );
 ?>
 <main id="primary" class="site-main">
+ <?php novels_mag_ad_slot( 'homepage-top-ad', __( 'Homepage top advertisement', 'novels-mag' ) ); ?>
  <?php if ( is_active_sidebar( 'below-banner-primary' ) ) : ?>
   <div class="container homepage-ad-area homepage-ad-primary"><?php dynamic_sidebar( 'below-banner-primary' ); ?></div>
  <?php endif; ?>
@@ -47,6 +48,7 @@ $featured_query = new WP_Query( array(
    <p><?php esc_html_e( 'Publish your first post to feature it here.', 'novels-mag' ); ?></p>
   <?php endif; wp_reset_postdata(); ?>
  </section>
+ <?php novels_mag_ad_slot( 'homepage-after-hero-ad', __( 'Advertisement after hero', 'novels-mag' ) ); ?>
 
  <?php if ( is_active_sidebar( 'below-banner-secondary' ) ) : ?>
   <div class="container homepage-ad-area homepage-ad-secondary"><?php dynamic_sidebar( 'below-banner-secondary' ); ?></div>
@@ -83,10 +85,12 @@ $featured_query = new WP_Query( array(
       <?php while ( $category_posts->have_posts() ) : $category_posts->the_post(); get_template_part( 'template-parts/content', get_post_type() ); endwhile; ?>
      </div>
     </section>
+   <?php novels_mag_ad_slot( 'homepage-mid-ad', __( 'Homepage section advertisement', 'novels-mag' ) ); ?>
    <?php endif; wp_reset_postdata(); endforeach; ?>
   </div>
 
   <aside class="homepage-sidebar">
+   <?php novels_mag_ad_slot( 'sidebar-top-ad', __( 'Sidebar top advertisement', 'novels-mag' ) ); ?>
    <?php if ( is_active_sidebar( 'main-sidebar' ) ) : dynamic_sidebar( 'main-sidebar' ); else : ?>
     <section class="widget"><h2 class="widget-title"><?php esc_html_e( 'Popular Categories', 'novels-mag' ); ?></h2><ul><?php wp_list_categories( array( 'title_li' => '', 'orderby' => 'count', 'order' => 'DESC', 'number' => 8 ) ); ?></ul></section>
     <section class="widget"><h2 class="widget-title"><?php esc_html_e( 'Recent Posts', 'novels-mag' ); ?></h2><ul><?php
@@ -94,6 +98,8 @@ $featured_query = new WP_Query( array(
      foreach ( $recent as $recent_post ) { echo '<li><a href="' . esc_url( get_permalink( $recent_post['ID'] ) ) . '">' . esc_html( $recent_post['post_title'] ) . '</a></li>'; }
     ?></ul></section>
    <?php endif; ?>
+   <?php novels_mag_ad_slot( 'sidebar-middle-ad', __( 'Sidebar middle advertisement', 'novels-mag' ) ); ?>
+   <?php novels_mag_ad_slot( 'sidebar-bottom-ad', __( 'Sidebar bottom advertisement', 'novels-mag' ) ); ?>
   </aside>
  </div>
 </main>
