@@ -55,5 +55,8 @@ function novels_mag_print_custom_colors() {
  $text = get_theme_mod( 'novels_mag_color_text', '#222222' );
  $css = ':root{--nm-primary:' . esc_attr( $primary ) . ';--nm-accent:' . esc_attr( $accent ) . ';--nm-bg:' . esc_attr( $background ) . ';--nm-text:' . esc_attr( $text ) . ';}';
  wp_add_inline_style( 'novels-mag-main', $css );
+ $mode = get_theme_mod( 'novels_mag_default_mode', 'system' );
+ $script = 'window.NovelsMagTheme = ' . wp_json_encode( array( 'defaultMode' => $mode ) ) . ';';
+ wp_add_inline_script( 'novels-mag-main', $script, 'before' );
 }
 add_action( 'wp_enqueue_scripts', 'novels_mag_print_custom_colors', 20 );
