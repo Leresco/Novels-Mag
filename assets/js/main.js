@@ -21,6 +21,8 @@ if(mode==='system'&&window.matchMedia){
  var media=window.matchMedia('(prefers-color-scheme: dark)');
  if(media.addEventListener){media.addEventListener('change',function(){if(!savedMode)applyMode('system');});}
 }
+var pageLoader=document.querySelector('.nm-page-loader');
+if(pageLoader){window.addEventListener('load',function(){window.setTimeout(function(){pageLoader.classList.add('is-hidden');},120);});}
 var menuToggle=document.querySelector('.menu-toggle');
 var primaryNav=document.querySelector('.primary-navigation');
 if(menuToggle&&primaryNav){menuToggle.addEventListener('click',function(){var open=primaryNav.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',open?'true':'false');});}
