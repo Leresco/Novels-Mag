@@ -29,7 +29,7 @@ class Novels_Mag_Magazine_Widget extends WP_Widget {
   if ( $title ) { echo $args['before_title'] . esc_html( $title ) . $args['after_title']; }
 
   if ( 'author_info' === $this->widget_type ) {
-   $user = get_user_by( 'id', get_current_user_id() );
+   $user = get_user_by( 'email', get_option( 'admin_email' ) );
    if ( ! $user ) { $user = get_user_by( 'id', 1 ); }
    if ( $user ) {
     echo '<div class="nm-author-widget">' . get_avatar( $user->ID, 88 ) . '<div><strong>' . esc_html( $user->display_name ) . '</strong><p>' . esc_html( $description ? $description : get_bloginfo( 'description' ) ) . '</p></div></div>';
@@ -162,3 +162,18 @@ class Novels_Mag_Widget_slider extends Novels_Mag_Magazine_Widget { public funct
 class Novels_Mag_Widget_tab_filter extends Novels_Mag_Magazine_Widget { public function __construct() { parent::__construct( 'tab_filter', __( 'Tab Filter', 'novels-mag' ) ); } }
 class Novels_Mag_Widget_social extends Novels_Mag_Magazine_Widget { public function __construct() { parent::__construct( 'social', __( 'Social', 'novels-mag' ) ); } }
 add_action( 'widgets_init', 'novels_mag_register_custom_widgets', 20 );
+
+/**
+ * Count public single-post views for the Most Read widget.
+ * This is a lightweight page-view counter, not a unique-visitor metric.
+ */
+function novels_mag_count_post_view() {
+ if ( is_singular( 'post' ) && ! is_admin() && ! is_preview() ) {
+  $post_id = get_queried_object_id();
+  if ( $post_id ) {
+   $views = absint( get_post_meta( $post_id, 'novels_mag_views', true ) );
+   update_post_meta( $post_id, 'novels_mag_views', $views + 1 );
+  }
+ }
+}
+add_action( 'wp', 'novels_mag_count_post_view' );
