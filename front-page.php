@@ -5,6 +5,7 @@
  * @package Novels_Mag
  */
 get_header();
+$home_layout = get_theme_mod( 'novels_mag_homepage_layout', 'pulse-news' );
 $featured_query = new WP_Query( array(
  'posts_per_page' => 5,
  'ignore_sticky_posts' => 1,
@@ -15,15 +16,16 @@ $featured_query = new WP_Query( array(
   <div class="container homepage-ad-area homepage-ad-primary"><?php dynamic_sidebar( 'below-banner-primary' ); ?></div>
  <?php endif; ?>
 
- <section class="container homepage-section featured-section" aria-label="<?php esc_attr_e( 'Featured stories', 'novels-mag' ); ?>">
+ <section class="container homepage-section featured-section layout-<?php echo esc_attr( $home_layout ); ?>" aria-label="<?php esc_attr_e( 'Featured stories', 'novels-mag' ); ?>">
   <div class="section-heading"><h1><?php esc_html_e( 'Featured Stories', 'novels-mag' ); ?></h1><span></span></div>
   <?php if ( $featured_query->have_posts() ) : $featured_query->the_post(); ?>
    <div class="featured-layout">
+    <div class="homepage-intro-panel"><p class="intro-eyebrow"><?php esc_html_e( 'Independent journalism', 'novels-mag' ); ?></p><h1><?php esc_html_e( 'Breaking News &amp; Timely Updates', 'novels-mag' ); ?></h1><span class="intro-rule"></span><p><?php echo esc_html( get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'Stay informed with the latest headlines, expert analysis, and stories that matter.', 'novels-mag' ) ); ?></p><a class="intro-button" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'Read Latest News', 'novels-mag' ); ?></a></div>
     <article <?php post_class( 'featured-lead' ); ?>>
      <a class="featured-image" href="<?php the_permalink(); ?>">
       <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'novels-mag-featured' ); } else { ?><span class="image-placeholder"></span><?php } ?>
      </a>
-     <div class="featured-copy">
+     <div class="featured-copy"><span class="story-label"><?php esc_html_e( 'Top Story', 'novels-mag' ); ?></span>
       <div class="post-meta"><?php the_category( ' / ' ); ?> <span>· <?php echo esc_html( get_the_date() ); ?></span></div>
       <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
       <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 32 ) ); ?></p>
@@ -53,7 +55,7 @@ $featured_query = new WP_Query( array(
  <div class="container homepage-columns">
   <div class="homepage-main-column">
    <section class="homepage-section latest-section">
-    <div class="section-heading"><h2><?php esc_html_e( 'Latest Stories', 'novels-mag' ); ?></h2><span></span></div>
+    <div class="section-heading"><h2><?php esc_html_e( 'Featured Articles', 'novels-mag' ); ?></h2><span></span><a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'View All', 'novels-mag' ); ?> →</a></div>
     <div class="homepage-post-grid">
      <?php
      $latest = new WP_Query( array( 'posts_per_page' => 6, 'offset' => 5, 'ignore_sticky_posts' => 1 ) );
