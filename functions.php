@@ -33,6 +33,7 @@ function novels_mag_setup() {
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/layout-options.php';
 require_once get_template_directory() . '/inc/colors.php';
 require_once get_template_directory() . '/inc/footer.php';
 require_once get_template_directory() . '/inc/typography.php';
@@ -82,6 +83,11 @@ function novels_mag_body_classes( $classes ) {
  $classes[] = 'novels-mag-theme';
  $layout = get_theme_mod( 'novels_mag_homepage_layout', 'pulse-news' );
  $classes[] = 'home-layout-' . sanitize_html_class( $layout );
+ $classes[] = 'nm-sidebar-' . sanitize_html_class( get_theme_mod( 'novels_mag_sidebar_position', 'right' ) );
+ $classes[] = 'nm-archive-' . sanitize_html_class( get_theme_mod( 'novels_mag_archive_layout', 'grid' ) );
+ if ( is_single() && 'full-width' === get_theme_mod( 'novels_mag_single_layout', 'with-sidebar' ) ) { $classes[] = 'nm-single-full-width'; }
+ if ( get_theme_mod( 'novels_mag_sticky_header', 1 ) ) { $classes[] = 'nm-sticky-header'; }
+ $classes[] = 'nm-loader-' . sanitize_html_class( get_theme_mod( 'novels_mag_page_loader', 'none' ) );
  return $classes;
 }
 add_filter( 'body_class', 'novels_mag_body_classes' );
