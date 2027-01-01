@@ -126,7 +126,9 @@ function novels_mag_enqueue_typography() {
 
  $css = ':root{';
  foreach ( $selected as $area => $font_key ) {
-  $css .= '--nm-font-' . str_replace( '_', '-', $area ) . ':' . novels_mag_font_family_name( $font_key ) . ';';
+  $family_name = novels_mag_font_family_name( $font_key );
+  if ( 'system' !== $font_key ) { $family_name = '\'' . $family_name . '\''; }
+  $css .= '--nm-font-' . str_replace( '_', '-', $area ) . ':' . $family_name . ';';
  }
  $size = novels_mag_sanitize_font_size( get_theme_mod( 'novels_mag_body_font_size', 16 ) );
  $css .= '--nm-body-size:' . $size . 'px;}';
