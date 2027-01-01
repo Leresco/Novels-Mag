@@ -34,7 +34,7 @@
   <nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'novels-mag' ); ?>" id="primary-menu">
    <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'primary-menu-list', 'fallback_cb' => 'wp_page_menu' ) ); ?>
   </nav>
-  <button class="theme-mode-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'novels-mag' ); ?>">◐</button>
+  <button class="theme-mode-toggle" type="button" aria-pressed="false" aria-label="<?php esc_attr_e( 'Switch theme mode', 'novels-mag' ); ?>">◐</button>
  </div></div>
  <div class="container breaking-news"><strong><?php esc_html_e( 'Breaking', 'novels-mag' ); ?></strong><span><?php esc_html_e( 'Your latest stories and updates appear here.', 'novels-mag' ); ?></span></div>
 </header>
