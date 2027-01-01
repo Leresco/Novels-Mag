@@ -27,7 +27,7 @@
    <?php endif; ?>
    <?php if ( get_bloginfo( 'description' ) ) : ?><p class="site-description"><?php bloginfo( 'description' ); ?></p><?php endif; ?>
   </div>
-  <div class="header-ad-slot"><?php esc_html_e( 'Header advertisement area', 'novels-mag' ); ?></div>
+  <?php novels_mag_ad_slot( 'header-ad', __( 'Header advertisement', 'novels-mag' ) ); ?>
  </div>
  <div class="primary-navigation-wrap"><div class="container navigation-inner">
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"><?php esc_html_e( 'Menu', 'novels-mag' ); ?></button>
