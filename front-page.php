@@ -17,10 +17,10 @@ $featured_query = new WP_Query( array(
  <?php endif; ?>
 
  <section class="container homepage-section featured-section layout-<?php echo esc_attr( $home_layout ); ?>" aria-label="<?php esc_attr_e( 'Featured stories', 'novels-mag' ); ?>">
-  <div class="section-heading"><h1><?php esc_html_e( 'Featured Stories', 'novels-mag' ); ?></h1><span></span></div>
+  <div class="section-heading"><h2><?php esc_html_e( 'Featured Stories', 'novels-mag' ); ?></h2><span></span></div>
   <?php if ( $featured_query->have_posts() ) : $featured_query->the_post(); ?>
    <div class="featured-layout">
-    <div class="homepage-intro-panel"><p class="intro-eyebrow"><?php esc_html_e( 'Independent journalism', 'novels-mag' ); ?></p><h1><?php esc_html_e( 'Breaking News &amp; Timely Updates', 'novels-mag' ); ?></h1><span class="intro-rule"></span><p><?php echo esc_html( get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'Stay informed with the latest headlines, expert analysis, and stories that matter.', 'novels-mag' ) ); ?></p><a class="intro-button" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'Read Latest News', 'novels-mag' ); ?></a></div>
+    <div class="homepage-intro-panel"><p class="intro-eyebrow"><?php esc_html_e( 'Independent journalism', 'novels-mag' ); ?></p><h1><?php esc_html_e( 'Breaking News & Timely Updates', 'novels-mag' ); ?></h1><span class="intro-rule"></span><p><?php echo esc_html( get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'Stay informed with the latest headlines, expert analysis, and stories that matter.', 'novels-mag' ) ); ?></p><a class="intro-button" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'Read Latest News', 'novels-mag' ); ?></a></div>
     <article <?php post_class( 'featured-lead' ); ?>>
      <a class="featured-image" href="<?php the_permalink(); ?>">
       <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'novels-mag-featured' ); } else { ?><span class="image-placeholder"></span><?php } ?>
