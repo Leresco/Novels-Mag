@@ -32,6 +32,8 @@ function novels_mag_setup() {
 }
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
+require_once get_template_directory() . '/inc/customizer.php';
+
 function novels_mag_content_width() { $GLOBALS['content_width'] = apply_filters( 'novels_mag_content_width', 800 ); }
 add_action( 'after_setup_theme', 'novels_mag_content_width', 0 );
 
@@ -61,5 +63,10 @@ function novels_mag_widgets_init() {
 }
 add_action( 'widgets_init', 'novels_mag_widgets_init' );
 
-function novels_mag_body_classes( $classes ) { $classes[] = 'novels-mag-theme'; return $classes; }
+function novels_mag_body_classes( $classes ) {
+ $classes[] = 'novels-mag-theme';
+ $layout = get_theme_mod( 'novels_mag_homepage_layout', 'pulse-news' );
+ $classes[] = 'home-layout-' . sanitize_html_class( $layout );
+ return $classes;
+}
 add_filter( 'body_class', 'novels_mag_body_classes' );
