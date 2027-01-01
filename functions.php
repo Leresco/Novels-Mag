@@ -34,6 +34,7 @@ function novels_mag_setup() {
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
 require_once get_template_directory() . '/inc/demo-content.php';
+require_once get_template_directory() . '/inc/seo-performance.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/layout-options.php';
 require_once get_template_directory() . '/inc/colors.php';
@@ -46,9 +47,9 @@ function novels_mag_content_width() { $GLOBALS['content_width'] = apply_filters(
 add_action( 'after_setup_theme', 'novels_mag_content_width', 0 );
 
 function novels_mag_scripts() {
- wp_enqueue_style( 'novels-mag-style', get_stylesheet_uri(), array(), NOVELS_MAG_VERSION );
- wp_enqueue_style( 'novels-mag-main', NOVELS_MAG_URI . '/assets/css/main.css', array( 'novels-mag-style' ), NOVELS_MAG_VERSION );
- wp_enqueue_script( 'novels-mag-main', NOVELS_MAG_URI . '/assets/js/main.js', array(), NOVELS_MAG_VERSION, true );
+ wp_enqueue_style( 'novels-mag-style', get_stylesheet_uri(), array(), file_exists( get_stylesheet_directory() . '/style.css' ) ? filemtime( get_stylesheet_directory() . '/style.css' ) : NOVELS_MAG_VERSION );
+ wp_enqueue_style( 'novels-mag-main', NOVELS_MAG_URI . '/assets/css/main.css', array( 'novels-mag-style' ), file_exists( get_template_directory() . '/assets/css/main.css' ) ? filemtime( get_template_directory() . '/assets/css/main.css' ) : NOVELS_MAG_VERSION );
+ wp_enqueue_script( 'novels-mag-main', NOVELS_MAG_URI . '/assets/js/main.js', array(), file_exists( get_template_directory() . '/assets/js/main.js' ) ? filemtime( get_template_directory() . '/assets/js/main.js' ) : NOVELS_MAG_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action( 'wp_enqueue_scripts', 'novels_mag_scripts' );
 
