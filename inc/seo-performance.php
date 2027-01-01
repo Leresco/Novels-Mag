@@ -87,16 +87,6 @@ function novels_mag_disable_emojis() {
 }
 add_action( 'init', 'novels_mag_disable_emojis' );
 
-/** Add dimensions and native lazy loading to theme thumbnails via WordPress APIs. */
-function novels_mag_thumbnail_attributes( $attr ) {
- if ( ! is_admin() ) {
-  $attr['loading'] = 'lazy';
-  $attr['decoding'] = 'async';
- }
- return $attr;
-}
-add_filter( 'wp_get_attachment_image_attributes', 'novels_mag_thumbnail_attributes' );
-
 /** Preload the primary featured image on singular posts when available. */
 function novels_mag_preload_featured_image() {
  if ( is_singular( 'post' ) && has_post_thumbnail() ) {
