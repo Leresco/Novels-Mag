@@ -4,6 +4,7 @@
  * @package Novels_Mag
  */
 ?>
+<?php novels_mag_ad_slot( 'footer-before-ad', __( 'Advertisement before footer', 'novels-mag' ) ); ?>
 <footer class="site-footer">
  <div class="container footer-widgets"><?php if ( is_active_sidebar( 'footer-widgets' ) ) { dynamic_sidebar( 'footer-widgets' ); } ?></div>
  <div class="footer-bottom"><div class="container footer-bottom-inner">
