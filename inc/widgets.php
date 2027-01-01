@@ -116,8 +116,8 @@ class Novels_Mag_Magazine_Widget extends WP_Widget {
   <?php endif; ?>
   <?php if ( 'social' === $this->widget_type ) : ?>
    <p><label for="<?php echo esc_attr( $this->get_field_id( 'links' ) ); ?>"><?php esc_html_e( 'One social link per line: Label | https://example.com', 'novels-mag' ); ?></label><textarea class="widefat" rows="5" id="<?php echo esc_attr( $this->get_field_id( 'links' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'links' ) ); ?>"><?php echo esc_textarea( $links ); ?></textarea></p>
-  <?php endif;
- }
+  <?php endif; ?>
+ <?php }
 
  public function update( $new_instance, $old_instance ) {
   return array(
