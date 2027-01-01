@@ -21,6 +21,7 @@ function novels_mag_setup() {
  add_theme_support( 'align-wide' );
  add_theme_support( 'wp-block-styles' );
  add_theme_support( 'customize-selective-refresh-widgets' );
+ add_theme_support( 'starter-content', novels_mag_starter_content() );
  register_nav_menus( array(
   'topbar' => __( 'Topbar Menu', 'novels-mag' ),
   'primary' => __( 'Primary Menu', 'novels-mag' ),
@@ -32,6 +33,7 @@ function novels_mag_setup() {
 }
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
+require_once get_template_directory() . '/inc/demo-content.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/layout-options.php';
 require_once get_template_directory() . '/inc/colors.php';
