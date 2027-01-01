@@ -33,6 +33,7 @@ function novels_mag_setup() {
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/ads.php';
 
 function novels_mag_content_width() { $GLOBALS['content_width'] = apply_filters( 'novels_mag_content_width', 800 ); }
 add_action( 'after_setup_theme', 'novels_mag_content_width', 0 );
@@ -50,6 +51,16 @@ function novels_mag_widgets_init() {
   'below-banner-primary' => __( 'Below Banner Primary', 'novels-mag' ),
   'below-banner-secondary' => __( 'Below Banner Secondary', 'novels-mag' ),
   'footer-widgets' => __( 'Footer Widgets', 'novels-mag' ),
+  'header-ad' => __( 'Advertisement: Header', 'novels-mag' ),
+  'homepage-top-ad' => __( 'Advertisement: Homepage Top', 'novels-mag' ),
+  'homepage-after-hero-ad' => __( 'Advertisement: Homepage After Hero', 'novels-mag' ),
+  'homepage-mid-ad' => __( 'Advertisement: Homepage Between Sections', 'novels-mag' ),
+  'sidebar-top-ad' => __( 'Advertisement: Sidebar Top', 'novels-mag' ),
+  'sidebar-middle-ad' => __( 'Advertisement: Sidebar Middle', 'novels-mag' ),
+  'sidebar-bottom-ad' => __( 'Advertisement: Sidebar Bottom', 'novels-mag' ),
+  'single-before-content-ad' => __( 'Advertisement: Before Single Post Content', 'novels-mag' ),
+  'single-after-content-ad' => __( 'Advertisement: After Single Post Content', 'novels-mag' ),
+  'footer-before-ad' => __( 'Advertisement: Before Footer', 'novels-mag' ),
  );
  foreach ( $areas as $id => $name ) {
   register_sidebar( array(
