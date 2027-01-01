@@ -32,3 +32,18 @@ Novels Mag Pro uses WordPress's native Starter Content system. On a fresh WordPr
 Starter content is designed for a new or empty site. It is not a full demo importer and does not overwrite an established site's posts, pages or settings. Replace the sample copy, assign featured images, and configure widgets and advertisement slots under **Appearance → Widgets**.
 
 For a clean homepage after publishing starter content, confirm **Settings → Reading** uses the Home page as the static front page and Latest Stories as the posts page.
+
+## SEO, performance and security
+
+- Uses the WordPress document title system and canonical URLs supplied by WordPress core.
+- Adds a fallback meta description, Open Graph tags, Twitter card metadata and NewsArticle JSON-LD when a supported SEO plugin is not active.
+- Avoids duplicate theme metadata and Article schema when Yoast SEO, Rank Math, SEOPress or All in One SEO is detected.
+- Uses file modification timestamps for CSS and JavaScript cache-busting and defers the theme's footer script.
+- Keeps WordPress native responsive image, srcset and lazy-loading behavior. The main single-post featured image is preloaded when available.
+- Removes WordPress emoji front-end scripts and styles to reduce unnecessary requests.
+
+### Recommended site-level security and SEO setup
+
+Keep WordPress core, the theme and plugins updated; use strong unique administrator passwords and two-factor authentication; install only trusted plugins; enable HTTPS; maintain regular off-site backups; and use a reputable security/WAF service where appropriate. Configure an SEO plugin if you need XML sitemap controls, social previews, advanced schema or per-page metadata. WordPress core already provides XML sitemaps on supported versions.
+
+The theme does not promise a particular Lighthouse score or search ranking. Results depend on hosting, plugins, images, fonts, caching, content quality and site configuration. Test the installed site with PageSpeed Insights, Search Console and your preferred structured-data validator.
