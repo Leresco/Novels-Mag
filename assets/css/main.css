@@ -134,3 +134,12 @@ h1,h2,h3,h4,h5,h6,.section-heading h1,.section-heading h2,.archive-header h1,.si
 .site-title{font-family:var(--nm-font-site-title,inherit)}
 .primary-navigation,.topbar-navigation{font-family:var(--nm-font-navigation,inherit)}
 .post-meta,.single-byline,.nm-widget-date,.nm-widget-category,.archive-count{font-family:var(--nm-font-meta,inherit)}
+
+/* Phase 10: footer credits and social navigation */
+.footer-bottom-inner{flex-wrap:wrap}
+.footer-bottom-inner>p{margin:0}
+.footer-bottom nav{max-width:100%}
+.footer-bottom .footer-social-navigation ul{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+.footer-social-navigation a{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #ffffff35;border-radius:4px;color:#eee;font-size:12px;font-weight:700}
+.footer-social-navigation a:hover{border-color:var(--nm-primary);color:#fff;background:var(--nm-primary)}
+@media(max-width:700px){.footer-bottom-inner{gap:14px}.footer-bottom nav ul{gap:10px}}
