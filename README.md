@@ -24,3 +24,11 @@ Customizer controls, advanced ad management, homepage sections, archive and sing
 
 ## License
 GPL-2.0-or-later
+
+## Demo content and first-time setup
+
+Novels Mag Pro uses WordPress's native Starter Content system. On a fresh WordPress site, open **Appearance → Customize** and look for the starter-content preview. Choose **Publish** to add the sample Home, Latest Stories, About Us and Contact Us pages, a sample post, starter categories, and primary/footer menus.
+
+Starter content is designed for a new or empty site. It is not a full demo importer and does not overwrite an established site's posts, pages or settings. Replace the sample copy, assign featured images, and configure widgets and advertisement slots under **Appearance → Widgets**.
+
+For a clean homepage after publishing starter content, confirm **Settings → Reading** uses the Home page as the static front page and Latest Stories as the posts page.
