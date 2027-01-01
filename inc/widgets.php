@@ -1,4 +1,5 @@
-<?php/**
+<?php
+/**
  * Custom magazine widgets for Novels Mag Pro.
  *
  * @package Novels_Mag
