@@ -15,7 +15,7 @@
 <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'novels-mag' ); ?></a>
 <header class="site-header">
  <div class="topbar"><div class="container topbar-inner">
-  <div class="topbar-date"><?php echo esc_html( wp_date( get_option( 'date_format' ) ) ); ?></div>
+  <?php if ( get_theme_mod( 'novels_mag_show_topbar_date', 1 ) ) : ?><div class="topbar-date"><?php echo esc_html( wp_date( get_option( 'date_format' ) ) ); ?></div><?php endif; ?>
   <nav class="topbar-navigation" aria-label="<?php esc_attr_e( 'Top menu', 'novels-mag' ); ?>">
    <?php wp_nav_menu( array( 'theme_location' => 'topbar', 'container' => false, 'fallback_cb' => false ) ); ?>
   </nav>
@@ -25,7 +25,7 @@
    <?php if ( has_custom_logo() ) : the_custom_logo(); else : ?>
     <a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
    <?php endif; ?>
-   <?php if ( get_bloginfo( 'description' ) ) : ?><p class="site-description"><?php bloginfo( 'description' ); ?></p><?php endif; ?>
+   <?php if ( get_theme_mod( 'novels_mag_show_tagline', 1 ) && get_bloginfo( 'description' ) ) : ?><p class="site-description"><?php bloginfo( 'description' ); ?></p><?php endif; ?>
   </div>
   <?php novels_mag_ad_slot( 'header-ad', __( 'Header advertisement', 'novels-mag' ) ); ?>
  </div>
