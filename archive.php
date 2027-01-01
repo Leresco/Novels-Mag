@@ -7,7 +7,7 @@ get_header();
 $archive_title = get_the_archive_title();
 $archive_description = get_the_archive_description();
 ?>
-<main id="primary" class="site-main archive-page">
+<main id="primary" class="site-main archive-page">\n <?php novels_mag_breadcrumbs(); ?>
  <div class="container archive-layout">
   <div class="archive-main">
    <header class="archive-header">
