@@ -76,3 +76,17 @@ body.dark-mode{--nm-text:#eee;--nm-muted:#aaa;--nm-bg:#171717;--nm-surface:#2424
 body.dark-mode .homepage-intro-panel h1{color:#f4f6fa}
 @media(max-width:1050px){.featured-layout,.home-layout-fashion-magazine .featured-layout{grid-template-columns:minmax(180px,.9fr) minmax(280px,1.2fr)}.homepage-intro-panel{grid-column:1/-1;padding:18px;background:var(--nm-surface);border-radius:10px}.homepage-intro-panel h1{font-size:38px}}
 @media(max-width:700px){.featured-layout,.home-layout-personal-blog .featured-layout{display:grid;grid-template-columns:1fr}.homepage-intro-panel{grid-column:auto;padding:20px}.homepage-intro-panel h1{font-size:36px}.featured-lead .featured-image{min-height:290px}.featured-lead .featured-copy{padding:16px}}
+
+/* Phase 4: advertisement placements */
+.header-ad-slot{display:block;width:min(520px,48%);min-height:70px;background:transparent;color:inherit;font-size:inherit}
+.header-ad-slot .widget,.nm-ad-slot .widget{margin:0;padding:0;border:0;background:transparent}
+.nm-ad-slot{clear:both;display:block;width:100%;margin:22px auto;text-align:center;overflow:hidden}
+.nm-ad-slot-inner{width:100%;max-width:100%;margin-inline:auto}
+.nm-ad-slot img,.nm-ad-slot iframe{max-width:100%;height:auto}
+.nm-ad-slot ins.adsbygoogle{display:block;max-width:100%;margin-inline:auto}
+.nm-ad-label{display:block;margin-bottom:5px;color:var(--nm-muted);font-size:10px;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+.nm-ad-slot-header{width:min(520px,48%);min-height:60px;margin:0;text-align:right}
+.nm-ad-slot-header .nm-ad-label{display:none}
+.nm-ad-slot-sidebar{margin:0 0 22px}
+.nm-ad-slot-footer{margin-block:28px}
+@media(max-width:700px){.nm-ad-slot-header{display:none}.nm-ad-slot{margin-block:16px}.nm-ad-slot-sidebar{margin-bottom:18px}}
