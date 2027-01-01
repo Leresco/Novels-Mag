@@ -19,8 +19,8 @@ A responsive WordPress theme for novels, news, blogs, publishers and online maga
 2. Place the Novels-Mag theme folder in wp-content/themes/.
 3. Activate Novels Mag Pro from Appearance > Themes.
 
-## Development roadmap
-Customizer controls, advanced ad management, homepage sections, archive and single-post options, demo import, seven loader styles, and the Adore Widgets collection will be implemented in later phases.
+## Project status
+The initial feature set is committed, including homepage presets, advertisement widget areas, custom widgets, archive and single-post templates, Customizer controls, typography, color modes, footer settings, starter content, SEO fallbacks, translation foundations and RTL styling. Some advanced features remain foundations rather than complete integrations; see the limitations below and test on a staging WordPress site before production use.
 
 ## License
 GPL-2.0-or-later
@@ -55,3 +55,40 @@ The theme uses the `novels-mag` text domain and loads translations from `languag
 WordPress controls the site's language and text direction. Set the language in **Settings → General → Site Language**. When WordPress reports an RTL locale, Novels Mag Pro automatically enqueues `assets/css/rtl.css`.
 
 The Typography & Fonts Customizer now includes Cairo, Tajawal, Noto Sans Arabic and Amiri for Arabic-script content. See `languages/README.md` for translation instructions and testing notes.
+
+## Final validation and packaging
+
+A GitHub Actions workflow at `.github/workflows/theme-package.yml` runs PHP syntax checks on PHP 7.4 and 8.2 for pushes and pull requests to `main`. On pushes to `main`, it also builds `novels-mag-pro.zip` with the theme inside a correctly named `novels-mag-pro/` directory and uploads it as the `novels-mag-pro-wordpress-theme` workflow artifact for 14 days.
+
+To retrieve the generated installable ZIP after the workflow succeeds:
+
+1. Open the repository's **Actions** tab.
+2. Open the latest successful **Theme validation and package** run.
+3. Download the **novels-mag-pro-wordpress-theme** artifact.
+4. In WordPress, open **Appearance → Themes → Add New → Upload Theme**, select the ZIP, install and activate it.
+
+You can also download GitHub's source archive from the repository's Code menu. The Actions artifact is preferred because it contains only the packaged theme directory.
+
+## Release testing checklist
+
+- Install and activate on a clean WordPress staging site.
+- Check desktop, tablet and mobile navigation and dropdown menus.
+- Check each homepage preset and archive layout.
+- Test single posts, pages, comments, search and pagination.
+- Test widget and advertisement placements with real content.
+- Test light/dark mode and all Customizer controls.
+- Test Hausa locale and an RTL locale such as Arabic.
+- Validate HTML, structured data, accessibility and responsive behavior.
+- Test with a supported SEO plugin enabled to check for duplicate metadata.
+- Confirm AdSense or other ad code with the relevant provider.
+
+PHP lint in GitHub Actions checks syntax only. It does not replace WordPress runtime testing, Theme Check, accessibility review, browser testing or hosting-specific performance tests.
+
+## Known release-candidate limitations
+
+- Breaking-news ticker currently displays placeholder copy; it is not yet populated dynamically from posts.
+- The theme's starter content is WordPress native Starter Content, not a full one-click demo importer.
+- Some Adore Widgets have basic display behavior; carousel and tab/filter widgets still need richer interactive behavior.
+- The translation POT file is a starter catalogue and must be fully extracted and translated before publishing language packs.
+- RTL CSS needs review on real Arabic-language content and devices.
+- Theme SEO fallback output is intentionally disabled when supported SEO plugins are detected; verify the active plugin configuration.
