@@ -47,3 +47,11 @@ For a clean homepage after publishing starter content, confirm **Settings → Re
 Keep WordPress core, the theme and plugins updated; use strong unique administrator passwords and two-factor authentication; install only trusted plugins; enable HTTPS; maintain regular off-site backups; and use a reputable security/WAF service where appropriate. Configure an SEO plugin if you need XML sitemap controls, social previews, advanced schema or per-page metadata. WordPress core already provides XML sitemaps on supported versions.
 
 The theme does not promise a particular Lighthouse score or search ranking. Results depend on hosting, plugins, images, fonts, caching, content quality and site configuration. Test the installed site with PageSpeed Insights, Search Console and your preferred structured-data validator.
+
+## Translation and right-to-left support
+
+The theme uses the `novels-mag` text domain and loads translations from `languages/`. A starter gettext catalogue is included at `languages/novels-mag.pot`; create locale-specific `.po` and compiled `.mo` files for languages such as Hausa (`ha_NG`) or Arabic (`ar`). The POT is a starter catalogue, not yet a complete extraction of every translatable source string.
+
+WordPress controls the site's language and text direction. Set the language in **Settings → General → Site Language**. When WordPress reports an RTL locale, Novels Mag Pro automatically enqueues `assets/css/rtl.css`.
+
+The Typography & Fonts Customizer now includes Cairo, Tajawal, Noto Sans Arabic and Amiri for Arabic-script content. See `languages/README.md` for translation instructions and testing notes.
