@@ -33,6 +33,7 @@ function novels_mag_setup() {
 add_action( 'after_setup_theme', 'novels_mag_setup' );
 
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/colors.php';
 require_once get_template_directory() . '/inc/typography.php';
 require_once get_template_directory() . '/inc/ads.php';
 require_once get_template_directory() . '/inc/widgets.php';
