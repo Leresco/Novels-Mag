@@ -24,6 +24,10 @@ function novels_mag_font_choices() {
   'lora' => 'Lora',
   'oswald' => 'Oswald',
   'nunito' => 'Nunito',
+  'cairo' => 'Cairo',
+  'tajawal' => 'Tajawal',
+  'noto-sans-arabic' => 'Noto Sans Arabic',
+  'amiri' => 'Amiri',
  );
 }
 
@@ -46,6 +50,10 @@ function novels_mag_font_family_name( $key ) {
   'lora' => 'Lora',
   'oswald' => 'Oswald',
   'nunito' => 'Nunito',
+  'cairo' => 'Cairo',
+  'tajawal' => 'Tajawal',
+  'noto-sans-arabic' => 'Noto Sans Arabic',
+  'amiri' => 'Amiri',
  );
  return isset( $fonts[ $key ] ) ? $fonts[ $key ] : $fonts['system'];
 }
